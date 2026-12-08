@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CraveRoute — Online Food Ordering &amp; Restaurant Discovery</title>
+  <style>
+    :root {
+      --bg: #fffaf5;
+      --surface: #ffffff;
+      --surface-alt: #fff1e6;
+      --text: #1c1917;
+      --muted: #57534e;
+      --accent: #c2410c;
+      --accent-dark: #9a3412;
+      --border: #e7e5e4;
+      --badge-bg: #ffedd5;
+      --badge-text: #7c2d12;
+      --radius: 12px;
+      --shadow: 0 4px 14px rgba(28, 25, 23, 0.06);
+      --shadow-hover: 0 12px 24px rgba(194, 65, 12, 0.14);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: clamp(0.95rem, 0.3vw + 0.9rem, 1.05rem);
+      line-height: 1.55;
+      color: var(--text);
+      background-color: var(--bg);
+    }
+
+    .container {
+      width: min(100% - 2rem, 75rem);
+      margin-inline: auto;
+    }
+
+    /* 1. Flexbox Header & Navigation Bar (Mobile-First) */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background-color: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem 1.25rem;
+      padding-block: 0.875rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: clamp(1.15rem, 1vw + 0.95rem, 1.45rem);
+      font-weight: 800;
+      color: var(--accent);
+      text-decoration: none;
+      letter-spacing: -0.02em;
+    }
+
+    .nav-list {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem 0.85rem;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .nav-link {
+      display: inline-block;
+      padding: 0.4rem 0.7rem;
+      border-radius: 8px;
+      color: var(--text);
+      font-weight: 600;
+      font-size: 0.92rem;
+      text-decoration: none;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .nav-link:hover,
+    .nav-link:focus-visible {
+      background-color: var(--surface-alt);
+      color: var(--accent-dark);
+    }
+
+    .cta-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.55rem 1rem;
+      border-radius: 999px;
+      background-color: var(--accent);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.9rem;
+      text-decoration: none;
+      transition: background-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .cta-btn:hover,
+    .cta-btn:focus-visible {
+      background-color: var(--accent-dark);
+      transform: translateY(-1px);
+    }
+
+    /* Hero & Categories */
+    .hero {
+      padding-block: clamp(1.75rem, 4vw, 3.25rem) 1.5rem;
+    }
+
+    .hero h1 {
+      margin: 0 0 0.65rem;
+      font-size: clamp(1.65rem, 3vw + 1rem, 2.65rem);
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+    }
+
+    .hero p {
+      margin: 0 0 1.25rem;
+      max-width: 62ch;
+      color: var(--muted);
+    }
+
+    .categories {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .category-chip {
+      padding: 0.35rem 0.8rem;
+      border-radius: 999px;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    /* 2. CSS Grid Restaurant Listing Section */
+    .restaurants-section {
+      padding-block: 1.25rem 3.5rem;
+    }
+
+    .section-heading {
+      margin: 0 0 1.25rem;
+      font-size: clamp(1.3rem, 1.5vw + 0.95rem, 1.75rem);
+    }
+
+    .restaurant-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: clamp(1rem, 2vw, 1.5rem);
+    }
+
+    .card-wrapper {
+      container-type: inline-size;
+      container-name: restaurantCard;
+    }
+
+    .restaurant-card {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+    }
+
+    .restaurant-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-hover);
+      border-color: #fdba74;
+    }
+
+    .card-media {
+      aspect-ratio: 16 / 10;
+      width: 100%;
+      background-color: var(--surface-alt);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      color: var(--accent-dark);
+      font-size: 1rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .card-body {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      padding: clamp(1rem, 1.5vw, 1.25rem);
+      gap: 0.55rem;
+    }
+
+    .card-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 1.12rem;
+    }
+
+    .rating {
+      font-weight: 700;
+      font-size: 0.875rem;
+      color: var(--accent-dark);
+      white-space: nowrap;
+    }
+
+    .cuisine {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .menu-highlights {
+      margin: 0.15rem 0 0;
+      padding-left: 1.15rem;
+      font-size: 0.9rem;
+      color: var(--text);
+    }
+
+    .card-footer {
+      margin-top: auto;
+      padding-top: 0.75rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      font-size: 0.875rem;
+      color: var(--muted);
+    }
+
+    .badge {
+      background-color: var(--badge-bg);
+      color: var(--badge-text);
+      padding: 0.2rem 0.55rem;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 0.78rem;
+    }
+
+    .order-link {
+      color: var(--accent);
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .order-link:hover,
+    .order-link:focus-visible {
+      text-decoration: underline;
+      color: var(--accent-dark);
+    }
+
+    /* Container Query: when a card container gets wider (e.g., wide tablet/desktop column) */
+    @container restaurantCard (min-width: 440px) {
+      .restaurant-card {
+        flex-direction: row;
+        align-items: stretch;
+      }
+
+      .card-media {
+        width: 38%;
+        aspect-ratio: auto;
+        min-height: 100%;
+        border-bottom: none;
+        border-right: 1px solid var(--border);
+      }
+
+      .card-body {
+        width: 62%;
+      }
+    }
+
+    /* 3. Media Queries for Tablet and Desktop Grid Adaptation */
+    @media (min-width: 640px) {
+      .restaurant-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .header-inner {
+        flex-wrap: nowrap;
+      }
+
+      .restaurant-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    .site-footer {
+      border-top: 1px solid var(--border);
+      background-color: var(--surface);
+      padding-block: 1.5rem;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top">CraveRoute</a>
+      <nav aria-label="Primary navigation">
+        <ul class="nav-list">
+          <li><a class="nav-link" href="#categories">Categories</a></li>
+          <li><a class="nav-link" href="#restaurants">Restaurants</a></li>
+          <li><a class="nav-link" href="#menus">Menus</a></li>
+        </ul>
+      </nav>
+      <a class="cta-btn" href="#restaurants">Order Now</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero container" id="categories" aria-labelledby="hero-heading">
+      <h1 id="hero-heading">Discover Local Kitchens &amp; Order Fresh Meals</h1>
+      <p>Browse top-rated neighborhood spots, explore food categories, and jump straight into popular menu items across any device.</p>
+      <div class="categories" role="list" aria-label="Food categories">
+        <span class="category-chip" role="listitem">Wood-Fired Pizza</span>
+        <span class="category-chip" role="listitem">Artisanal Bowls</span>
+        <span class="category-chip" role="listitem">Street Tacos</span>
+        <span class="category-chip" role="listitem">Noodles &amp; Ramen</span>
+        <span class="category-chip" role="listitem">Healthy Salads</span>
+        <span class="category-chip" role="listitem">Desserts &amp; Coffee</span>
+      </div>
+    </section>
+
+    <section class="restaurants-section container" id="restaurants" aria-labelledby="restaurants-heading">
+      <h2 class="section-heading" id="restaurants-heading">Popular Restaurants</h2>
+
+      <div class="restaurant-grid" id="menus">
+        <div class="card-wrapper">
+          <article class="restaurant-card">
+            <div class="card-media">Hearth &amp; Flour</div>
+            <div class="card-body">
+              <div class="card-top">
+                <h3 class="card-title">Hearth &amp; Flour</h3>
+                <span class="rating">4.8 ★</span>
+              </div>
+              <p class="cuisine">Neapolitan Pizza · 25–35 min</p>
+              <ul class="menu-highlights">
+                <li>Margherita Burrata</li>
+                <li>Charred Pepperoni &amp; Hot Honey</li>
+              </ul>
+              <div class="card-footer">
+                <span class="badge">Free Delivery</span>
+                <a class="order-link" href="#top">View Menu →</a>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="card-wrapper">
+          <article class="restaurant-card">
+            <div class="card-media">Grain &amp; Greens</div>
+            <div class="card-body">
+              <div class="card-top">
+                <h3 class="card-title">Grain &amp; Greens</h3>
+                <span class="rating">4.7 ★</span>
+              </div>
+              <p class="cuisine">Harvest Bowls · 20–30 min</p>
+              <ul class="menu-highlights">
+                <li>Roasted Chickpea Quinoa Bowl</li>
+                <li>Citrus Herb Tofu Plate</li>
+              </ul>
+              <div class="card-footer">
+                <span class="badge">Top Rated</span>
+                <a class="order-link" href="#top">View Menu →</a>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="card-wrapper">
+          <article class="restaurant-card">
+            <div class="card-media">Calle Taco</div>
+            <div class="card-body">
+              <div class="card-top">
+                <h3 class="card-title">Calle Taco</h3>
+                <span class="rating">4.9 ★</span>
+              </div>
+              <p class="cuisine">Street Tacos &amp; Salsas · 15–25 min</p>
+              <ul class="menu-highlights">
+                <li>Crispy Baja Fish Tacos (3 pcs)</li>
+                <li>Smoky Black Bean &amp; Corn</li>
+              </ul>
+              <div class="card-footer">
+                <span class="badge">Fast Dispatch</span>
+                <a class="order-link" href="#top">View Menu →</a>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="card-wrapper">
+          <article class="restaurant-card">
+            <div class="card-media">Broth &amp; Bamboo</div>
+            <div class="card-body">
+              <div class="card-top">
+                <h3 class="card-title">Broth &amp; Bamboo</h3>
+                <span class="rating">4.6 ★</span>
+              </div>
+              <p class="cuisine">Ramen &amp; Dumplings · 30–40 min</p>
+              <ul class="menu-highlights">
+                <li>Spicy Miso Ramen</li>
+                <li>Pan-Seared Veggie Gyoza</li>
+              </ul>
+              <div class="card-footer">
+                <span class="badge">Combo Deals</span>
+                <a class="order-link" href="#top">View Menu →</a>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="card-wrapper">
+          <article class="restaurant-card">
+            <div class="card-media">Spice &amp; Saffron</div>
+            <div class="card-body">
+              <div class="card-top">
+                <h3 class="card-title">Spice &amp; Saffron</h3>
+                <span class="rating">4.8 ★</span>
+              </div>
+              <p class="cuisine">Modern Kitchen · 25–35 min</p>
+              <ul class="menu-highlights">
+                <li>Smoked Paneer Tikka Wrap</li>
+                <li>Saffron Basmati Thali</li>
+              </ul>
+              <div class="card-footer">
+                <span class="badge">Chef Special</span>
+                <a class="order-link" href="#top">View Menu →</a>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="card-wrapper">
+          <article class="restaurant-card">
+            <div class="card-media">Sweet Crumb Co.</div>
+            <div class="card-body">
+              <div class="card-top">
+                <h3 class="card-title">Sweet Crumb Co.</h3>
+                <span class="rating">4.7 ★</span>
+              </div>
+              <p class="cuisine">Bakery &amp; Cold Brew · 15–25 min</p>
+              <ul class="menu-highlights">
+                <li>Cardamom Brioche Bun</li>
+                <li>Vanilla Bean Cold Brew</li>
+              </ul>
+              <div class="card-footer">
+                <span class="badge">Open Late</span>
+                <a class="order-link" href="#top">View Menu →</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>CraveRoute Food Discovery · Responsive Layout Demo (Flexbox, CSS Grid, Media &amp; Container Queries)</p>
+    </div>
+  </footer>
+</body>
+</html>
