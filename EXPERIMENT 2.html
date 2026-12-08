@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hospital Patient Appointment</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      line-height: 1.5;
+      margin: 0;
+      padding: 0;
+      background-color: #f4f7f9;
+      color: #1e293b;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -999px;
+      background: #0f4c81;
+      color: #ffffff;
+      padding: 8px 12px;
+    }
+
+    .skip-link:focus {
+      left: 10px;
+      top: 10px;
+    }
+
+    header, main, footer {
+      max-width: 850px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    header {
+      background: #ffffff;
+      border-bottom: 1px solid #cbd5e1;
+    }
+
+    nav ul {
+      list-style: none;
+      padding: 0;
+      margin: 8px 0 0;
+      display: flex;
+      gap: 16px;
+    }
+
+    section {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+
+    article {
+      border: 1px solid #e2e8f0;
+      border-radius: 4px;
+      padding: 12px;
+      margin-bottom: 12px;
+      background: #f8fafc;
+    }
+
+    fieldset {
+      border: 1px solid #cbd5e1;
+      border-radius: 4px;
+      padding: 12px;
+      margin-bottom: 14px;
+    }
+
+    legend {
+      font-weight: bold;
+    }
+
+    label {
+      display: block;
+      margin-top: 10px;
+      margin-bottom: 4px;
+      font-weight: bold;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      max-width: 450px;
+      padding: 8px;
+      border: 1px solid #94a3b8;
+      border-radius: 4px;
+      box-sizing: border-box;
+    }
+
+    input[type="checkbox"] {
+      width: auto;
+      max-width: none;
+    }
+
+    .inline-label {
+      display: inline;
+      font-weight: normal;
+      margin-left: 6px;
+    }
+
+    button {
+      background: #0f4c81;
+      color: #ffffff;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 15px;
+    }
+
+    button:hover {
+      background: #093256;
+    }
+
+    :focus-visible {
+      outline: 2px solid #2563eb;
+      outline-offset: 2px;
+    }
+  </style>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header>
+    <p><strong>CareWell General Hospital</strong></p>
+    <nav aria-label="Main Navigation">
+      <ul>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#doctors">Doctors</a></li>
+        <li><a href="#appointment">Appointment Form</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <h1>Hospital Patient Appointment System</h1>
+
+    <section id="services">
+      <h2>Hospital Services</h2>
+      <article>
+        <h3>General Consultation</h3>
+        <p>Outpatient checkups and preventive care.</p>
+      </article>
+      <article>
+        <h3>Diagnostics</h3>
+        <p>Laboratory tests and imaging services.</p>
+      </article>
+    </section>
+
+    <section id="doctors">
+      <h2>Doctors Information</h2>
+      <article>
+        <h3>Dr. Ananya Rao</h3>
+        <p>Department: Internal Medicine | Timings: Mon–Fri, 9 AM – 2 PM</p>
+      </article>
+      <article>
+        <h3>Dr. Vikram Nair</h3>
+        <p>Department: Orthopedics | Timings: Tue–Sat, 10:30 AM – 4 PM</p>
+      </article>
+    </section>
+
+    <section id="appointment">
+      <h2>Patient Appointment Form</h2>
+      <form action="#" method="post">
+        <fieldset>
+          <legend>Patient Details</legend>
+
+          <label for="full-name">Full Name *</label>
+          <input id="full-name" name="fullName" type="text" required minlength="2">
+
+          <label for="email">Email Address *</label>
+          <input id="email" name="email" type="email" required>
+
+          <label for="phone">Phone Number *</label>
+          <input id="phone" name="phone" type="tel" required pattern="[0-9+\-\s()]{7,15}">
+        </fieldset>
+
+        <fieldset>
+          <legend>Appointment Details</legend>
+
+          <label for="doctor">Select Doctor *</label>
+          <select id="doctor" name="doctor" required>
+            <option value="">-- Choose a doctor --</option>
+            <option value="rao">Dr. Ananya Rao (Internal Medicine)</option>
+            <option value="nair">Dr. Vikram Nair (Orthopedics)</option>
+          </select>
+
+          <label for="visit-date">Preferred Date *</label>
+          <input id="visit-date" name="visitDate" type="date" required>
+
+          <label for="visit-time">Preferred Time *</label>
+          <input id="visit-time" name="visitTime" type="time" required>
+
+          <label for="notes">Symptoms / Reason for Visit</label>
+          <textarea id="notes" name="notes" rows="3"></textarea>
+
+          <p>
+            <input id="confirm" name="confirm" type="checkbox" required>
+            <label for="confirm" class="inline-label">I confirm the above details are correct. *</label>
+          </p>
+        </fieldset>
+
+        <button type="submit">Book Appointment</button>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 CareWell General Hospital</p>
+  </footer>
+</body>
+</html>
