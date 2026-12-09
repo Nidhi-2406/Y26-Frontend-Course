@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Online Food Delivery System</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 800px;
+      margin: 40px auto;
+      padding: 0 20px;
+      background-color: #f9f9f9;
+    }
+    h1 {
+      color: #2c3e50;
+    }
+    button {
+      padding: 10px 18px;
+      font-size: 16px;
+      background-color: #e67e22;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      margin-bottom: 20px;
+    }
+    button:hover {
+      background-color: #d35400;
+    }
+    .restaurant-card {
+      background: white;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      padding: 15px;
+      margin-bottom: 12px;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    }
+    .error {
+      color: #c0392b;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Online Food Delivery System</h1>
+  <button id="loadBtn">Load Restaurants</button>
+  <section id="restaurantContainer"></section>
+
+  <script>
+    const loadBtn = document.getElementById("loadBtn");
+    const container = document.getElementById("restaurantContainer");
+
+    async function loadRestaurants() {
+      container.innerHTML = "<p>Loading restaurants...</p>";
+
+      try {
+        const response = await fetch("restaurants.json");
+        if (!response.ok) {
+          throw new Error(`HTTP error! Status: ${response.status}`);
+        }
+
+        const restaurants = await response.json();
+        container.innerHTML = "";
+
+        restaurants.forEach((restaurant) => {
+          const card = document.createElement("div");
+          card.className = "restaurant-card";
+          card.innerHTML = `
+            <h3>${restaurant.name}</h3>
+            <p><strong>Food Category:</strong> ${restaurant.category}</p>
+            <p><strong>Location:</strong> ${restaurant.location}</p>
+          `;
+          container.appendChild(card);
+        });
+      } catch (error) {
+        container.innerHTML = `<p class="error">Failed to load restaurant details: ${error.message}</p>`;
+      }
+    }
+
+    loadBtn.addEventListener("click", loadRestaurants);
+  </script>
+
+</body>
+</html>
